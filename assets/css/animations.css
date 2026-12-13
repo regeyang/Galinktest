@@ -1,0 +1,116 @@
+.tape-track {
+  animation: tape 36s linear infinite;
+}
+
+.has-sub > .sub {
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.btn,
+.card,
+.post-card,
+.scenario,
+.swatch,
+.region-switch button,
+.filters button {
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.post-card:hover,
+.scenario:hover,
+.swatch:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.hero-frame img {
+  animation: settle 0.9s ease both;
+}
+
+.hero-chip {
+  animation: settle 1s ease 0.15s both;
+}
+
+.stat b {
+  transition: color 0.25s ease;
+}
+
+.calc-out.is-fresh .stat b {
+  animation: pop 0.35s ease;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise 0.7s ease forwards;
+  animation-play-state: paused;
+}
+
+.js .reveal.is-in {
+  animation-play-state: running;
+}
+
+.hero-visual[data-parallax] {
+  will-change: transform;
+}
+
+@keyframes tape {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .reveal,
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}

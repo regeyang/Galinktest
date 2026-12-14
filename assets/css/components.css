@@ -21,8 +21,8 @@
 }
 
 .btn-primary:hover {
-  background: var(--c-brand);
-  color: #102226;
+  background: #026578;
+  color: #fff;
 }
 
 .btn-ghost {

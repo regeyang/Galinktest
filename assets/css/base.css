@@ -194,9 +194,10 @@ p {
   min-width: 0;
 }
 
+.logo img,
 .logo-mark {
-  width: 42px;
-  height: 42px;
+  height: 44px;
+  width: auto;
   flex: none;
 }
 
@@ -423,6 +424,11 @@ p {
 
 .nav-cta {
   margin-left: 0.4rem;
+}
+
+.site-nav a.btn-primary,
+.site-nav a.btn-primary:hover {
+  color: #fff;
 }
 
 .region-bar {

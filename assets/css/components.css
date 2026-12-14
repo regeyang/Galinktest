@@ -5,8 +5,8 @@
   gap: 0.4rem;
   min-height: 46px;
   padding: 0.55rem 1.05rem;
-  border-radius: 999px;
-  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.98rem;
@@ -16,13 +16,13 @@
 }
 
 .btn-primary {
-  background: var(--c-brand);
-  color: var(--c-on-brand);
+  background: var(--c-brand-ink);
+  color: #fff;
 }
 
 .btn-primary:hover {
-  background: #039cb3;
-  color: var(--c-on-brand);
+  background: var(--c-brand);
+  color: #102226;
 }
 
 .btn-ghost {
@@ -84,7 +84,7 @@
 .post-card img,
 .frame img {
   width: 100%;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--c-sand);
   aspect-ratio: 5 / 4;
   object-fit: cover;
@@ -133,7 +133,7 @@
   margin: 0 0 1rem;
   padding: 0.85rem;
   background: rgba(255, 253, 248, 0.76);
-  border: 1px dashed var(--c-brand);
+  border: 1px solid var(--c-line);
   border-radius: var(--radius);
 }
 
@@ -419,19 +419,20 @@ input[type="range"] {
 .pill {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: var(--radius);
   padding: 0.35rem 0.7rem;
-  background: var(--c-brand-soft);
-  color: var(--c-brand-ink);
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+  border: 1px solid var(--c-line);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.92rem;
 }
 
 .region-bar .pill {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #fff;
+  color: var(--c-ink);
+  border: 1px solid var(--c-line-strong);
 }
 
 .table-wrap {
@@ -481,9 +482,10 @@ th {
 
 .callout {
   padding: 1rem 1.05rem;
-  border-radius: var(--radius);
-  background: var(--c-brand-mist);
-  border: 1px solid rgba(2, 170, 193, 0.35);
+  border-radius: 0;
+  background: var(--c-paper-2);
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-brand);
 }
 
 @media (max-width: 960px) {

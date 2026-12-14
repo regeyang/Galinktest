@@ -20,12 +20,13 @@
 .post-card:hover,
 .scenario:hover,
 .swatch:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+  transform: none;
+  box-shadow: none;
+  border-color: var(--c-line-strong);
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .btn:active {

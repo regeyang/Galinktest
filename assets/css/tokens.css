@@ -25,27 +25,27 @@
 }
 
 @font-face {
-  font-family: "Outfit";
+  font-family: "Source Sans 3";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/outfit-400.woff2") format("woff2");
+  src: url("../fonts/source-sans-3-400.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Outfit";
+  font-family: "Source Sans 3";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../fonts/outfit-500.woff2") format("woff2");
+  src: url("../fonts/source-sans-3-500.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Outfit";
+  font-family: "Source Sans 3";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/outfit-700.woff2") format("woff2");
+  src: url("../fonts/source-sans-3-700.woff2") format("woff2");
 }
 
 :root {
@@ -69,15 +69,15 @@
   --c-danger: #9d2c2c;
   --c-danger-bg: #fdecec;
   --c-on-brand: #102226;
-  --shadow: 0 22px 50px rgba(20, 40, 44, 0.1);
-  --shadow-soft: 0 10px 28px rgba(20, 40, 44, 0.06);
-  --radius: 22px;
-  --radius-sm: 12px;
+  --shadow: 0 10px 28px rgba(20, 40, 44, 0.06);
+  --shadow-soft: none;
+  --radius: 16px;
+  --radius-sm: 10px;
   --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-  --font-body: "Outfit", "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", sans-serif;
   --wrap: 1120px;
   --wrap-wide: 1220px;
   --header: 74px;
-  --space: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  --space: clamp(1.15rem, 0.7rem + 1.6vw, 1.85rem);
   color-scheme: light;
 }

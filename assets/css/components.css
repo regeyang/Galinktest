@@ -52,7 +52,7 @@
 .post-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.35rem;
 }
 
 .lane-grid {
@@ -67,17 +67,17 @@
   background: var(--c-paper-2);
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
   min-width: 0;
 }
 
 .card,
 .post-card,
 .scenario {
-  padding: 0.9rem 0.95rem 1rem;
+  padding: 1.2rem 1.25rem 1.3rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .card img,
@@ -103,19 +103,7 @@
 }
 
 .swatch {
-  padding: 1rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.swatch::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  border-style: solid;
-  border-width: 0 28px 28px 0;
-  border-color: transparent var(--c-sand) transparent transparent;
+  padding: 1.25rem 1.3rem 1.35rem;
 }
 
 .steps {
@@ -126,7 +114,7 @@
 }
 
 .step {
-  padding: 1rem;
+  padding: 1.2rem 1.25rem 1.3rem;
   counter-increment: step;
 }
 
@@ -194,12 +182,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: 1rem;
   padding: 1rem;
-  background:
-    linear-gradient(180deg, rgba(2, 170, 193, 0.1), transparent 40%),
-    var(--c-paper-2);
-  border-radius: 28px;
+  background: var(--c-paper-2);
+  border-radius: var(--radius);
   border: 1px solid var(--c-line);
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 
 .calc-fields {
@@ -306,7 +292,7 @@ input[type="range"] {
   background: var(--c-paper-2);
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
 }
 
 .form-row {

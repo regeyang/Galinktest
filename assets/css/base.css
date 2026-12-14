@@ -16,14 +16,11 @@ body {
   margin: 0;
   min-width: 0;
   overflow-x: clip;
-  background:
-    radial-gradient(900px 420px at 100% -10%, rgba(2, 170, 193, 0.16), transparent 60%),
-    radial-gradient(700px 380px at -10% 20%, rgba(231, 223, 210, 0.9), transparent 55%),
-    var(--c-paper);
+  background: var(--c-paper);
   color: var(--c-body);
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.7;
   text-rendering: optimizeLegibility;
 }
 
@@ -101,8 +98,9 @@ h3,
 }
 
 h1 {
-  margin: 0.2rem 0 0.8rem;
-  font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem);
+  margin: 0.35rem 0 1rem;
+  font-size: clamp(2.7rem, 1.5rem + 3.8vw, 5.15rem);
+  line-height: 1.02;
 }
 
 h2 {
@@ -120,9 +118,13 @@ p {
 }
 
 .lede {
-  font-size: 1.16rem;
-  max-width: 42rem;
-  color: var(--c-body);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.28rem;
+  line-height: 1.45;
+  max-width: 40rem;
+  color: var(--c-ink);
 }
 
 .kicker {
@@ -485,7 +487,7 @@ main {
 }
 
 .page-hero {
-  padding: clamp(1.6rem, 1rem + 2vw, 3rem) 0 1rem;
+  padding: clamp(2.4rem, 1.4rem + 2.4vw, 4.2rem) 0 1.4rem;
 }
 
 .hero {
@@ -509,8 +511,8 @@ main {
 
 .hero-frame img {
   width: 100%;
-  border-radius: 28px 28px 80px 28px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  box-shadow: none;
   background: var(--c-sand);
 }
 
@@ -522,7 +524,7 @@ main {
   border: 1px solid var(--c-line);
   border-radius: 16px;
   padding: 0.75rem 0.9rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
   max-width: 14rem;
 }
 
@@ -541,7 +543,7 @@ main {
 }
 
 .band {
-  padding: clamp(2.4rem, 1.5rem + 2vw, 4.2rem) 0;
+  padding: clamp(3.2rem, 2rem + 2.6vw, 5.6rem) 0;
 }
 
 .band-tight {

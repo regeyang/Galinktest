@@ -841,3 +841,249 @@ main {
     font-size: clamp(2.1rem, 1.5rem + 4vw, 3rem);
   }
 }
+
+.logo img {
+  height: 52px;
+}
+
+.header-bar {
+  min-height: 82px;
+  flex-wrap: nowrap;
+}
+
+.site-nav > ul > li > a,
+.has-sub summary {
+  color: #140e33;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.85rem 0.7rem;
+}
+
+.has-sub summary:hover,
+.has-sub[open] summary,
+.site-nav > ul > li > a:hover {
+  color: #ff3d7f;
+  background: transparent;
+}
+
+.site-nav a.btn-primary,
+.site-nav a.btn-primary:hover {
+  color: #1a1040;
+  background: #ffe14a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  border: 2px solid #140e33;
+  box-shadow: 4px 4px 0 #140e33;
+}
+
+.sub.mega {
+  position: fixed;
+  z-index: 45;
+  top: 89px;
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 5px solid #ff3d7f;
+  background: #fff;
+  box-shadow: 0 8px 0 #140e33;
+  display: block;
+}
+
+.align-end .sub.mega {
+  left: 0;
+  right: 0;
+}
+
+.mega-grid {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem 2rem;
+  padding: 1.35rem 1.6rem 1.5rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.mega-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mega-col .sub-label {
+  grid-column: auto;
+  margin: 0 0 0.55rem;
+  color: #ff3d7f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.mega-col a {
+  display: block;
+  padding: 0.32rem 0;
+  color: #140e33;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-radius: 0;
+}
+
+.mega-col a:hover,
+.mega-col a[aria-current="page"] {
+  background: transparent;
+  color: #ff3d7f;
+}
+
+.sub a.mega-card {
+  display: flex;
+  align-items: flex-end;
+  min-height: 7.2rem;
+  padding: 1.05rem 1.1rem;
+  border-radius: 18px;
+  background: #fff6ea;
+  color: #140e33;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 #ffe14a;
+}
+
+.sub a.mega-card:hover,
+.sub a.mega-card[aria-current="page"] {
+  background: #140e33;
+  color: #ffe14a;
+  box-shadow: 6px 6px 0 #ff3d7f;
+}
+
+.site-footer {
+  background: #140e33;
+  padding: 0 0 1.7rem;
+}
+
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: linear-gradient(90deg, #ffe14a 0 25%, #ff3d7f 25% 50%, #02aac1 50% 75%, #ff6a1a 75% 100%);
+}
+
+.footer-brand {
+  padding-top: 2.1rem;
+  font-size: clamp(2.7rem, 4vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.footer-brand em {
+  color: #ffe14a;
+}
+
+.footer-lead {
+  max-width: 38rem;
+  color: #fff;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.site-footer h2 {
+  color: #ffe14a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.site-footer a {
+  font-size: 1.12rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #ffe14a;
+}
+
+.site-footer li + li {
+  margin-top: 0.5rem;
+}
+
+.footer-grid {
+  gap: 1.6rem 1.4rem;
+  margin: 1.8rem 0 1.2rem;
+}
+
+.site-footer .policy-gap {
+  font-size: 1.05rem;
+  border-left-width: 6px;
+  border-left-color: #ffe14a;
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .header-bar {
+    flex-wrap: wrap;
+  }
+
+  .sub.mega,
+  .has-sub:hover > .sub.mega,
+  .has-sub:focus-within > .sub.mega,
+  .align-end .sub.mega {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: none;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .has-sub[open] > .sub.mega {
+    display: block;
+    border: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .mega-grid,
+  .mega-grid.cards,
+  .mega-grid.cols-2 {
+    width: auto;
+    margin: 0;
+    padding: 0.15rem 0 0.45rem 0.35rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .sub a.mega-card,
+  .sub a.mega-card:hover {
+    min-height: 0;
+    padding: 0.4rem 0;
+    background: transparent;
+    color: #140e33;
+    box-shadow: none;
+    font-size: 1.05rem;
+  }
+}

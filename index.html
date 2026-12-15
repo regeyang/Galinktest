@@ -25,8 +25,104 @@
 
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/components.css?v=20261215c">
 <link rel="stylesheet" href="assets/css/animations.css">
+<style>
+  .showcase h2,
+  .showcase p { color: #fff; }
+  .showcase .kicker,
+  .showcase .kicker span { color: #ffe14a; }
+  .slide-show { margin-top: 1rem; }
+  .slide-frame {
+    position: relative;
+    overflow: hidden;
+    height: clamp(220px, 42vw, 360px);
+    border-radius: 22px;
+    background: #241a4a;
+  }
+  .slide-track {
+    display: flex;
+    flex-wrap: nowrap;
+    height: 100%;
+    transition: transform 0.45s ease;
+  }
+  .slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+  }
+  .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+  .slide span {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.8rem;
+    max-width: calc(100% - 7rem);
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #1a1040;
+    font-weight: 700;
+  }
+  .slide small {
+    display: block;
+    margin-top: 0.1rem;
+    color: #5c5670;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .slide-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffe14a;
+    color: #1a1040;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+  .slide-prev { left: 0.7rem; }
+  .slide-next { right: 0.7rem; }
+  .slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+  .slide-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+  }
+  .slide-dots button[aria-current="true"] {
+    width: 26px;
+    background: #ffe14a;
+  }
+  @media (max-width: 800px) {
+    .slide-frame { height: 210px; }
+  }
+</style>
 <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");</script>
@@ -69,6 +165,6 @@
 <script src="assets/js/region-switcher.js" defer></script>
 <script src="assets/js/calculator.js" defer></script>
 <script src="assets/js/interactions.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261215c" defer></script>
 </body>
 </html>

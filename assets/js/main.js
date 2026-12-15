@@ -47,6 +47,7 @@
 
   var show = document.querySelector("[data-slideshow]");
   if (show) {
+    var frame = show.querySelector(".slide-frame");
     var track = show.querySelector(".slide-track");
     var slides = track.querySelectorAll(".slide");
     var dotsBox = show.querySelector(".slide-dots");
@@ -54,9 +55,17 @@
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var timer = null;
     function render() {
-      track.style.transform = "translateX(" + (-index * 100) + "%)";
-      dotsBox.querySelectorAll("button").forEach(function (button, i) {
-        if (i === index) button.setAttribute("aria-current", "true");
+      var width = frame.clientWidth || frame.getBoundingClientRect().width || 1;
+      var i;
+      track.style.width = (width * slides.length) + "px";
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.flex = "0 0 " + width + "px";
+        slides[i].style.width = width + "px";
+        slides[i].style.maxWidth = width + "px";
+      }
+      track.style.transform = "translate3d(" + (-index * width) + "px,0,0)";
+      dotsBox.querySelectorAll("button").forEach(function (button, n) {
+        if (n === index) button.setAttribute("aria-current", "true");
         else button.removeAttribute("aria-current");
       });
     }
@@ -86,6 +95,7 @@
     show.addEventListener("mouseleave", start);
     show.addEventListener("focusin", stop);
     show.addEventListener("focusout", start);
+    window.addEventListener("resize", render);
     render();
     start();
   }

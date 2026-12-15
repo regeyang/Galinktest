@@ -654,6 +654,56 @@
     .spec-hot { grid-column: 2; justify-self: start; white-space: normal; font-size: 1.35rem; }
     .spec-board h2 { font-size: clamp(2.6rem, 12vw, 3.4rem); }
   }
+  .live-chat {
+    position: fixed;
+    top: 5.5rem;
+    right: 1rem;
+    z-index: 70;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.15rem;
+    width: 6.6rem;
+    min-height: 6.6rem;
+    padding: 0.55rem 0.4rem 0.65rem;
+    border: 3px solid #fff;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #7a3cff 0%, #ff3d7f 46%, #ff7a18 100%);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 5px 6px 0 #140e33, 0 12px 28px rgba(255, 61, 127, 0.45);
+  }
+  .live-chat:hover { color: #fff; transform: translateY(-2px); }
+  .live-chat-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .live-chat-mark svg { display: block; }
+  .live-chat-mark i {
+    position: absolute;
+    top: -2px;
+    right: -6px;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #3dde7a;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .live-chat b {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .live-chat span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.05; }
+  @media (max-width: 800px) {
+    .live-chat { top: 4.6rem; right: 0.55rem; width: 5.6rem; min-height: 5.6rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .floor-track { animation: none; flex-wrap: wrap; width: auto; }
   }
@@ -746,5 +796,6 @@
   });
 })();
 </script>
+<a class="live-chat" href="contact/index.html"><span class="live-chat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><i></i></span><b>7x24H</b><span>Live Chat</span></a>
 </body>
 </html>

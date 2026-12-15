@@ -45,79 +45,48 @@
     });
   }
 
-  var rail = document.querySelector(".showcase-rail");
-  if (rail) {
-    var cards = rail.querySelectorAll(".showcase-card");
+  var show = document.querySelector("[data-slideshow]");
+  if (show) {
+    var track = show.querySelector(".slide-track");
+    var slides = track.querySelectorAll(".slide");
+    var dotsBox = show.querySelector(".slide-dots");
+    var index = 0;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var timer = null;
-    var nav = document.querySelector(".showcase-nav");
-    var dots = document.createElement("div");
-    dots.className = "showcase-dots";
-    dots.setAttribute("role", "tablist");
-    dots.setAttribute("aria-label", "Blanket slides");
-    if (nav) nav.appendChild(dots);
-    cards.forEach(function (_, index) {
-      var dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", "Show blanket " + (index + 1));
-      dot.addEventListener("click", function () {
-        var card = cards[index];
-        if (card) rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft, behavior: reduce ? "auto" : "smooth" });
-        start();
-      });
-      dots.appendChild(dot);
-    });
-    function mark() {
-      var buttons = dots.querySelectorAll("button");
-      var index = 0;
-      var best = Infinity;
-      cards.forEach(function (card, i) {
-        var distance = Math.abs(card.getBoundingClientRect().left - rail.getBoundingClientRect().left);
-        if (distance < best) {
-          best = distance;
-          index = i;
-        }
-      });
-      buttons.forEach(function (button, i) {
+    function render() {
+      track.style.transform = "translateX(" + (-index * 100) + "%)";
+      dotsBox.querySelectorAll("button").forEach(function (button, i) {
         if (i === index) button.setAttribute("aria-current", "true");
         else button.removeAttribute("aria-current");
       });
     }
-    function stepWidth() {
-      var card = cards[0];
-      return card ? card.getBoundingClientRect().width + 16 : 280;
+    function go(next) {
+      index = (next + slides.length) % slides.length;
+      render();
     }
-    function go(dir) {
-      var max = rail.scrollWidth - rail.clientWidth - 8;
-      if (dir > 0 && rail.scrollLeft >= max) {
-        rail.scrollTo({ left: 0, behavior: reduce ? "auto" : "smooth" });
-      } else if (dir < 0 && rail.scrollLeft <= 8) {
-        rail.scrollTo({ left: max, behavior: reduce ? "auto" : "smooth" });
-      } else {
-        rail.scrollBy({ left: stepWidth() * dir, behavior: reduce ? "auto" : "smooth" });
-      }
-    }
+    slides.forEach(function (_, i) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show blanket " + (i + 1));
+      dot.addEventListener("click", function () { go(i); start(); });
+      dotsBox.appendChild(dot);
+    });
+    show.querySelector(".slide-prev").addEventListener("click", function () { go(index - 1); start(); });
+    show.querySelector(".slide-next").addEventListener("click", function () { go(index + 1); start(); });
     function stop() {
       if (timer) window.clearInterval(timer);
       timer = null;
     }
     function start() {
       stop();
-      if (reduce || cards.length < 2) return;
-      timer = window.setInterval(function () { go(1); }, 3200);
+      if (reduce || slides.length < 2) return;
+      timer = window.setInterval(function () { go(index + 1); }, 3500);
     }
-    document.querySelectorAll("[data-showcase-prev]").forEach(function (button) {
-      button.addEventListener("click", function () { go(-1); start(); });
-    });
-    document.querySelectorAll("[data-showcase-next]").forEach(function (button) {
-      button.addEventListener("click", function () { go(1); start(); });
-    });
-    rail.addEventListener("scroll", mark, { passive: true });
-    rail.addEventListener("mouseenter", stop);
-    rail.addEventListener("mouseleave", start);
-    rail.addEventListener("focusin", stop);
-    rail.addEventListener("focusout", start);
-    mark();
+    show.addEventListener("mouseenter", stop);
+    show.addEventListener("mouseleave", start);
+    show.addEventListener("focusin", stop);
+    show.addEventListener("focusout", start);
+    render();
     start();
   }
 

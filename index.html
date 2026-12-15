@@ -705,6 +705,71 @@
   .live-chat span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.05; }
   @media (max-width: 800px) {
     .live-chat { top: 4.6rem; right: 0.55rem; width: 5.6rem; min-height: 5.6rem; }
+    .band:not(.run-band):not(.profit-band):not(.spec-band) > .wrap > h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  }
+  .band:not(.run-band):not(.profit-band):not(.spec-band) > .wrap > h2 {
+    margin: 0 0 0.9rem;
+    color: #140e33;
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+  .band:not(.run-band):not(.profit-band) > .wrap > .kicker span { color: #ff3d7f; }
+  .band:not(.run-band):not(.profit-band):not(.spec-band) > .wrap > p {
+    color: #3d3854;
+    font-size: 1.08rem;
+  }
+  .three-start .swatch,
+  .type-grid .swatch,
+  .steps .step {
+    border: 0;
+    border-radius: 22px;
+    box-shadow: 7px 7px 0 #efe6f8;
+  }
+  .three-start .swatch h3,
+  .type-grid .swatch h3,
+  .steps .step h3 {
+    color: #140e33;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .three-start .swatch img,
+  .type-grid .swatch img {
+    height: 220px;
+    border: 3px solid #ffe14a;
+    border-radius: 14px;
+  }
+  .steps .step::before {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #ff3d7f;
+  }
+  .steps .step:nth-child(2)::before { color: #02aac1; }
+  .steps .step:nth-child(3)::before { color: #7a3cff; }
+  .steps .step:nth-child(4)::before { color: #ff6a1a; }
+  .faq details {
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #efe6f8;
+    padding: 0.15rem 1.15rem;
+  }
+  .faq summary {
+    padding: 1.05rem 0;
+    color: #140e33;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .faq summary::after {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right-color: #ff3d7f;
+    border-bottom-color: #ff3d7f;
   }
   @media (prefers-reduced-motion: reduce) {
     .floor-track { animation: none; flex-wrap: wrap; width: auto; }

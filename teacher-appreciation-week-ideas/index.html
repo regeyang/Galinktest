@@ -75,5 +75,29 @@
 <script src="../assets/js/calculator.js" defer></script>
 <script src="../assets/js/interactions.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
+<script>
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad=function(){
+  if(document.querySelector(".live-chat")) Tawk_API.hideWidget();
+};
+function openGalinkChat(){
+  var api=window.Tawk_API;
+  if(api&&api.maximize){
+    api.showWidget();
+    api.maximize();
+    return;
+  }
+  window.location.href="/contact/index.html";
+}
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src="https://embed.tawk.to/6b20defc7c7308441b4220e5/1k9s6e3d4";
+s1.charset="UTF-8";
+s1.setAttribute("crossorigin","*");
+if(s0&&s0.parentNode) s0.parentNode.insertBefore(s1,s0);
+else document.body.appendChild(s1);
+})();
+</script>
 </body>
 </html>

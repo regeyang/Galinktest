@@ -69,10 +69,14 @@
   --c-danger: #9d2c2c;
   --c-danger-bg: #fdecec;
   --c-on-brand: #ffffff;
-  --shadow: 0 8px 24px rgba(26, 26, 46, 0.06);
+  --c-navy: #140e33;
+  --c-sun: #ffe14a;
+  --c-pop: #ff3d7f;
+  --c-ink-btn: #1a1040;
+  --shadow: 0 16px 40px rgba(20, 14, 51, 0.16);
   --shadow-soft: none;
-  --radius: 4px;
-  --radius-sm: 2px;
+  --radius: 18px;
+  --radius-sm: 12px;
   --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --font-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", sans-serif;
   --wrap: 1120px;

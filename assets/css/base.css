@@ -168,7 +168,14 @@ p {
   top: 0;
   z-index: 40;
   background: #fff;
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: 0;
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  height: 7px;
+  background: linear-gradient(90deg, var(--c-sun) 0 25%, var(--c-pop) 25% 50%, var(--c-brand) 50% 75%, var(--c-navy) 75% 100%);
 }
 
 .site-header.is-stuck {
@@ -428,7 +435,8 @@ p {
 
 .site-nav a.btn-primary,
 .site-nav a.btn-primary:hover {
-  color: #fff;
+  color: var(--c-ink-btn);
+  background: var(--c-sun);
 }
 
 .region-bar {
@@ -506,7 +514,79 @@ main {
 }
 
 .page-hero {
-  padding: clamp(3.2rem, 2rem + 3vw, 5.5rem) 0 0.5rem;
+  background:
+    radial-gradient(820px 380px at 92% -8%, rgba(255, 61, 127, 0.42), transparent 58%),
+    radial-gradient(640px 320px at -8% 110%, rgba(2, 170, 193, 0.38), transparent 55%),
+    var(--c-navy);
+  color: #fff;
+  padding: clamp(2.2rem, 1.2rem + 2.2vw, 4rem) 0 clamp(2rem, 1rem + 2vw, 3.4rem);
+}
+
+.page-hero h1,
+.page-hero .lede {
+  color: #fff;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.5rem, 1.3rem + 3.1vw, 4.5rem);
+}
+
+.page-hero .lede {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.15rem;
+}
+
+.page-hero .kicker,
+.page-hero .kicker span {
+  color: var(--c-sun);
+}
+
+.page-hero .crumbs,
+.page-hero .crumbs a {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.page-hero .btn-ghost,
+.page-hero .btn-ghost:hover {
+  background: var(--c-pop);
+  color: #fff;
+  border-color: transparent;
+}
+
+.hero-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.82fr);
+  gap: 1.4rem 2rem;
+  align-items: center;
+}
+
+.hero-photo {
+  margin: 0;
+}
+
+.hero-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 5px solid #fff;
+  box-shadow: 14px 16px 0 var(--c-pop);
+}
+
+@media (max-width: 860px) {
+  .hero-home {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photo {
+    order: -1;
+  }
+
+  .hero-photo img {
+    aspect-ratio: 16 / 10;
+    max-height: 320px;
+    box-shadow: 8px 10px 0 var(--c-pop);
+  }
 }
 
 .hero {

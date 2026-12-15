@@ -45,6 +45,24 @@
     });
   }
 
+  var rail = document.querySelector(".showcase-rail");
+  if (rail) {
+    var step = function () {
+      var card = rail.querySelector(".showcase-card");
+      return card ? card.getBoundingClientRect().width + 16 : 320;
+    };
+    document.querySelectorAll("[data-showcase-prev]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        rail.scrollBy({ left: -step(), behavior: "smooth" });
+      });
+    });
+    document.querySelectorAll("[data-showcase-next]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        rail.scrollBy({ left: step(), behavior: "smooth" });
+      });
+    });
+  }
+
   var nodes = document.querySelectorAll(".reveal");
   function showAll() {
     nodes.forEach(function (node) {

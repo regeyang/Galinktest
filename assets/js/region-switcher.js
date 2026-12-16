@@ -6,7 +6,7 @@
       unit: "in",
       unitLabel: "inches",
       name: "United States",
-      hint: "Describe sizes in inches. Shipping, duties, and payment rules are not published on this site yet."
+      hint: "Sea freight to one address is included in the two US-dollar blanket prices and takes 30–45 days. Payment terms are on the written quote."
     },
     uk: {
       code: "GBP",
@@ -14,7 +14,7 @@
       unit: "cm",
       unitLabel: "centimetres",
       name: "United Kingdom",
-      hint: "Describe sizes in centimetres. VAT, freight, and lead times stay unconfirmed until a written quote."
+      hint: "Describe sizes in centimetres. The published blanket prices are in US dollars. VAT and payment terms are on the written quote."
     },
     canada: {
       code: "CAD",
@@ -22,7 +22,7 @@
       unit: "cm",
       unitLabel: "centimetres",
       name: "Canada",
-      hint: "Currency display uses CAD. Say which size unit you prefer. Cross-border freight is not stated here."
+      hint: "The published blanket prices are in US dollars. Sea freight to one address takes 30–45 days. Payment terms are on the written quote."
     },
     australia: {
       code: "AUD",
@@ -30,7 +30,7 @@
       unit: "cm",
       unitLabel: "centimetres",
       name: "Australia",
-      hint: "Currency display uses AUD. Describe sizes in centimetres. Delivery windows are not published yet."
+      hint: "Describe sizes in centimetres. The published blanket prices are in US dollars. Sea freight to one address takes 30–45 days."
     }
   };
 

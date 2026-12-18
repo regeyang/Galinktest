@@ -818,7 +818,7 @@ th {
 /* Tip: Uncomment `display: none;` below to hide empty slots before photos are ready */
 .photo-slot {
   margin: 1.75rem 0;
-  /* display: none; */
+  display: none;
 }
 
 .photo-slot-box {

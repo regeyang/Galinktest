@@ -46,12 +46,21 @@
   }
 
   var desktopNav = window.matchMedia("(hover: hover) and (min-width: 961px)");
-  document.querySelectorAll(".has-sub > summary").forEach(function (summary) {
-    summary.addEventListener("click", function (event) {
-      if (desktopNav.matches) event.preventDefault();
+  var menus = document.querySelectorAll(".has-sub");
+  menus.forEach(function (item) {
+    var summary = item.querySelector("summary");
+    if (summary) {
+      summary.addEventListener("click", function (event) {
+        if (desktopNav.matches) event.preventDefault();
+      });
+    }
+    item.addEventListener("mouseenter", function () {
+      if (!desktopNav.matches) return;
+      menus.forEach(function (other) {
+        if (other !== item) other.removeAttribute("open");
+      });
+      item.setAttribute("open", "");
     });
-  });
-  document.querySelectorAll(".has-sub").forEach(function (item) {
     item.addEventListener("mouseleave", function () {
       if (desktopNav.matches) item.removeAttribute("open");
     });

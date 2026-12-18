@@ -400,6 +400,7 @@ p {
 .has-sub[open] > .sub,
 .has-sub:hover > .sub,
 .has-sub:focus-within > .sub {
+  display: block;
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -1031,6 +1032,17 @@ main {
   border-left-color: #ffe14a;
   border-radius: 16px;
   padding: 1rem 1.15rem;
+}
+
+@media (min-width: 961px) {
+  .has-sub::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 18px;
+  }
 }
 
 @media (max-width: 960px) {

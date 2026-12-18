@@ -45,6 +45,18 @@
     });
   }
 
+  var desktopNav = window.matchMedia("(hover: hover) and (min-width: 961px)");
+  document.querySelectorAll(".has-sub > summary").forEach(function (summary) {
+    summary.addEventListener("click", function (event) {
+      if (desktopNav.matches) event.preventDefault();
+    });
+  });
+  document.querySelectorAll(".has-sub").forEach(function (item) {
+    item.addEventListener("mouseleave", function () {
+      if (desktopNav.matches) item.removeAttribute("open");
+    });
+  });
+
   var show = document.querySelector("[data-slideshow]");
   if (show) {
     var frame = show.querySelector(".slide-frame");

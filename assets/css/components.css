@@ -42,6 +42,10 @@
   color: #fff;
 }
 
+.page-hero .btn-ink {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
 .btn-ink:hover {
   color: #fff;
   background: #0d1e21;
@@ -642,18 +646,22 @@ th {
 }
 
 .slide-dots button {
+  box-sizing: content-box;
   width: 10px;
   height: 10px;
-  padding: 0;
+  padding: 7px;
   border: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.4);
+  background-clip: content-box;
   cursor: pointer;
 }
 
-.slide-dots button[aria-current="true"] {
+.slide-dots button[aria-current="true"],
+.slide-dots button[aria-selected="true"] {
   width: 26px;
   background: var(--c-sun);
+  background-clip: content-box;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -747,4 +755,97 @@ th {
   .range-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Real factory & product photo gallery */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.photo-card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card figcaption {
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9rem;
+  color: var(--c-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Editorial byline in dark page hero */
+.page-hero .byline {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.page-hero .byline a {
+  color: var(--c-sun);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Pending photo placeholder slots (0 HTTP requests, no broken images) */
+/* Tip: Uncomment `display: none;` below to hide empty slots before photos are ready */
+.photo-slot {
+  margin: 1.75rem 0;
+  /* display: none; */
+}
+
+.photo-slot-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  aspect-ratio: 3 / 2;
+  max-height: 360px;
+  width: 100%;
+  background: #f4f6f8;
+  border: 2px dashed #b8c4ce;
+  border-radius: 14px;
+  color: #5c6b77;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.photo-slot-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+.photo-slot-cap {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--c-muted);
 }

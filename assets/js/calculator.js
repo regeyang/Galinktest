@@ -79,10 +79,10 @@
     var reset = calc.querySelector("[data-calc-reset]");
     if (reset) {
       reset.addEventListener("click", function () {
-        qty.value = calc.getAttribute("data-default-qty") || "48";
-        qtyRange.value = String(Math.max(1, Math.min(500, parseFloat(qty.value) || 48)));
-        price.value = calc.getAttribute("data-default-price") || "40";
-        cost.value = calc.getAttribute("data-default-cost") || "22";
+        qty.value = calc.getAttribute("data-default-qty") || "50";
+        qtyRange.value = String(Math.max(1, Math.min(500, parseFloat(qty.value) || 50)));
+        price.value = calc.getAttribute("data-default-price") || "30";
+        cost.value = calc.getAttribute("data-default-cost") || "11.80";
         share.value = calc.getAttribute("data-default-share") || "100";
         render();
       });

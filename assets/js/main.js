@@ -65,7 +65,9 @@
       }
       track.style.transform = "translate3d(" + (-index * width) + "px,0,0)";
       dotsBox.querySelectorAll("button").forEach(function (button, n) {
-        if (n === index) button.setAttribute("aria-current", "true");
+        var active = n === index;
+        button.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) button.setAttribute("aria-current", "true");
         else button.removeAttribute("aria-current");
       });
     }
@@ -76,6 +78,8 @@
     slides.forEach(function (_, i) {
       var dot = document.createElement("button");
       dot.type = "button";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
       dot.setAttribute("aria-label", "Show blanket " + (i + 1));
       dot.addEventListener("click", function () { go(i); start(); });
       dotsBox.appendChild(dot);

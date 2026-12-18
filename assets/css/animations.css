@@ -52,12 +52,11 @@
 .js .reveal {
   opacity: 0;
   transform: translateY(18px);
-  animation: rise 0.7s ease forwards;
-  animation-play-state: paused;
+  animation: rise 0.7s ease 2.8s forwards;
 }
 
 .js .reveal.is-in {
-  animation-play-state: running;
+  animation: rise 0.6s ease 0s forwards;
 }
 
 .hero-visual[data-parallax] {

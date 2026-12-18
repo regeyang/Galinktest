@@ -849,3 +849,82 @@ th {
   font-size: 0.85rem;
   color: var(--c-muted);
 }
+
+.live-chat {
+  position: fixed;
+  top: 6.2rem;
+  right: 1rem;
+  z-index: 36;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.12rem;
+  width: 7.15rem;
+  min-height: 7.15rem;
+  padding: 0.7rem 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #7a2bff 0%, #d946ef 24%, #ff3d8a 50%, #ff6a2a 74%, #ffb703 100%);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 14px 28px rgba(122, 43, 255, 0.28), 0 6px 14px rgba(255, 106, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.live-chat:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.live-chat-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.live-chat-mark svg { display: block; }
+
+.live-chat-mark i {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #3dde7a;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.live-chat b {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+.live-chat > span:not(.live-chat-mark) {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+@media (max-width: 800px) {
+  .live-chat {
+    top: auto;
+    bottom: 1rem;
+    right: 0.7rem;
+    width: 5.7rem;
+    min-height: 5.7rem;
+    border-radius: 18px;
+    padding: 0.45rem 0.3rem 0.5rem;
+  }
+  .live-chat b { font-size: 0.92rem; }
+  .live-chat > span:not(.live-chat-mark) { font-size: 0.62rem; letter-spacing: 0.05em; }
+}

@@ -1,39 +1,6 @@
 (function () {
-  var MAX_FILES = 5;
-  var MAX_FILE_BYTES = 10 * 1024 * 1024;
-  var MAX_TOTAL_BYTES = 15 * 1024 * 1024;
   var MAX_FIELD_CHARS = 5000;
   var COOLDOWN_SEC = 10;
-  var ALLOWED_EXT = /\.(png|jpe?g|webp|pdf|svg|ai|eps|psd|zip|doc|docx)$/i;
-
-  function validateFiles(form) {
-    var totalFiles = 0;
-    var totalBytes = 0;
-    var inputs = form.querySelectorAll('input[type="file"]');
-    for (var i = 0; i < inputs.length; i++) {
-      var files = inputs[i].files;
-      if (!files) continue;
-      for (var j = 0; j < files.length; j++) {
-        var f = files[j];
-        if (!f.name || f.size === 0) continue;
-        totalFiles += 1;
-        if (totalFiles > MAX_FILES) {
-          return "You can attach up to " + MAX_FILES + " files per inquiry.";
-        }
-        if (f.size > MAX_FILE_BYTES) {
-          return 'File "' + f.name + '" exceeds the 10MB limit.';
-        }
-        totalBytes += f.size;
-        if (totalBytes > MAX_TOTAL_BYTES) {
-          return "Total attachments exceed the 15MB limit.";
-        }
-        if (!ALLOWED_EXT.test(f.name)) {
-          return 'Unsupported file type: "' + f.name + '". Allowed: PNG, JPG, WEBP, PDF, SVG, AI, EPS, PSD, ZIP, DOC, DOCX.';
-        }
-      }
-    }
-    return "";
-  }
 
   function showStatus(el, msg, type) {
     if (!el) return;
@@ -85,18 +52,6 @@
     var loadedAt = Date.now();
     var cooldownTimer = null;
 
-    // 选文件时即刻校验，不浪费流量上传超大/非法文件
-    form.querySelectorAll('input[type="file"]').forEach(function (input) {
-      input.addEventListener("change", function () {
-        var err = validateFiles(form);
-        if (err) {
-          showStatus(status, err, "error");
-        } else if (status && status.style.color === "rgb(157, 44, 44)") {
-          showStatus(status, "", "info");
-        }
-      });
-    });
-
     function startCooldown() {
       if (!submitBtn) return;
       var origText = submitBtn.tagName === "INPUT" ? submitBtn.value : submitBtn.textContent;
@@ -131,6 +86,9 @@
         if (field.type === "email" && ok) {
           ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value);
         }
+        if (field.name === "phone" && ok) {
+          ok = String(field.value || "").replace(/\D/g, "").length >= 6;
+        }
         field.setAttribute("aria-invalid", ok ? "false" : "true");
         var error = field.closest(".field, .check");
         var msg = error ? error.querySelector(".form-error") : null;
@@ -156,12 +114,6 @@
 
       if (tooLong) {
         showStatus(status, tooLong, "error");
-        return;
-      }
-
-      var fileErr = validateFiles(form);
-      if (fileErr) {
-        showStatus(status, fileErr, "error");
         return;
       }
 
@@ -192,7 +144,12 @@
         if (window.turnstile && typeof window.turnstile.reset === "function") {
           window.turnstile.reset();
         }
-        showStatus(status, data.message || "Thank you! Your inquiry has been sent. We will reply shortly.", "ok");
+        showStatus(
+          status,
+          data.message ||
+            "Thank you! Your inquiry has been sent. Please check your inbox for a confirmation from mary.zhu1@gmail.com. If it is not there, check Spam/Junk and mark it as Not spam.",
+          "ok"
+        );
         startCooldown();
       } catch (err) {
         showStatus(status, err.message || "Could not send your inquiry. Please email info@galinksub.com.", "error");

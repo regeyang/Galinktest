@@ -543,14 +543,15 @@ main {
 }
 
 .page-hero .crumbs,
-.page-hero .crumbs a {
+.page-hero .crumbs a,
+.page-hero .crumbs [aria-current] {
   color: rgba(255, 255, 255, 0.74);
 }
 
 .page-hero .btn-ghost,
 .page-hero .btn-ghost:hover {
   background: var(--c-pop);
-  color: #fff;
+  color: var(--c-ink-btn);
   border-color: transparent;
 }
 
